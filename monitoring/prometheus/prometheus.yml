@@ -1,0 +1,36 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'faas-gateway'
+    static_configs:
+      - targets: ['faas-gateway:8000']
+        labels:
+          service: 'api-gateway'
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'faas-orchestrator'
+    static_configs:
+      - targets: ['host.docker.internal:8001']
+        labels:
+          service: 'orchestrator'
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'faas-runtime'
+    static_configs:
+      - targets: ['host.docker.internal:8002']
+        labels:
+          service: 'runtime-host'
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          service: 'prometheus'
+    metrics_path: '/metrics'
+    scrape_interval: 15s
